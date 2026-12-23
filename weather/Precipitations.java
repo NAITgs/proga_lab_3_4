@@ -1,3 +1,4 @@
+package weather;
 public enum Precipitations{
     RAIN,
     SLEET,

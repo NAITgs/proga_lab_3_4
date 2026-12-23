@@ -1,3 +1,4 @@
+package simulation;
 class WorldTime{
     private int day;
 

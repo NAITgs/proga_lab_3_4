@@ -1,4 +1,7 @@
-class OpenSnow extends Snow{
+package nature;
+import weather.Weather;
+
+public class OpenSnow extends Snow{
     public OpenSnow(double depth, double zoneAreaPercent){
         super(depth, zoneAreaPercent);
     }

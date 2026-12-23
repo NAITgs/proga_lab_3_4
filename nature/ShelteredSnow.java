@@ -1,4 +1,7 @@
-class ShelteredSnow extends Snow{
+package nature;
+import weather.Weather;
+
+public class ShelteredSnow extends Snow{
     private final double shelterFactor;
     
     public ShelteredSnow(double depth, double zoneAreaPercent, double shelterFactor){

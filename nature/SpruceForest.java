@@ -1,14 +1,18 @@
+package nature;
 import java.util.ArrayList;
 import java.util.Random;
+import java.util.UUID;
 
-class SpruceForest{
+public class SpruceForest{
     private ArrayList<Spruce> spruces;
     private double coverageArea;
     private double allArea;
+    private final UUID id;
 
     public SpruceForest(int sprucesCount, Random rng, double allArea){
         this.spruces = new ArrayList<>(sprucesCount);
         this.allArea = allArea;
+        id = UUID.randomUUID();
         generateForest(sprucesCount, rng);
         calculateCoverageArea();
     }
@@ -50,6 +54,7 @@ class SpruceForest{
         return new ForestShelter(shelteredAreaPercent, shelterFactor);
     }
 
+    @Override
     public String toString(){
         return String.format(
             "SpruceForest[trees=%d, coverageArea=%.2f / %.2f (%.1f%%)]",
@@ -58,5 +63,21 @@ class SpruceForest{
             allArea,
             (coverageArea / allArea) * 100.0
         );
+    }
+
+    @Override
+    public boolean equals(Object other){
+        if (other instanceof SpruceForest){
+            SpruceForest forest1 = (SpruceForest)other;
+            return forest1.id.equals(id);
+        }
+        else{
+            return false;
+        }
+    }
+
+    @Override
+    public int hashCode(){
+        return id.hashCode();
     }
 }

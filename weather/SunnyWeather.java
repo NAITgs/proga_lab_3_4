@@ -1,6 +1,7 @@
+package weather;
 import java.util.Random;
 
-class SunnyWeather extends Weather{
+public class SunnyWeather extends Weather{
     @Override
     public void updateTemperature(double prev, Random rng){
         super.updateTemperature(prev, rng);

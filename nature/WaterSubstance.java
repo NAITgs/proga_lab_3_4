@@ -1,4 +1,8 @@
+package nature;
 import java.util.UUID;
+
+import weather.Weather;
+import weather.WeatherReactive;
 
 abstract class WaterSubstance implements WeatherReactive{
     private final UUID id = UUID.randomUUID();

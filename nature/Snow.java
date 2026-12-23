@@ -1,3 +1,7 @@
+package nature;
+import weather.Precipitations;
+import weather.Weather;
+
 abstract class Snow extends WaterSubstance{
     private double depth;
     private double coveragePercent;

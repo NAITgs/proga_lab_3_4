@@ -1,10 +1,13 @@
+package weather;
 import java.util.Random;
+import java.util.UUID;
 
-abstract class Weather{
+public abstract class Weather{
     private final double criticalTemperature = 20.0;
     private double windSpeed;
     private double temperature;
     private Precipitations precipitationType;
+    private final UUID id = UUID.randomUUID();
 
     public double getWindSpeed(){
         return windSpeed;
@@ -38,5 +41,31 @@ abstract class Weather{
 
     protected void setWindSpeed(double windS){
         windSpeed = Math.min(Math.max(0, windS), 30);
+    }
+
+    @Override
+    public boolean equals(Object other){
+        if (other instanceof Weather){
+            Weather w = (Weather)other;
+            return w.id.equals(id);
+        }
+        else{
+            return false;
+        }
+    }
+
+    @Override
+    public int hashCode(){
+        return id.hashCode();
+    }
+
+    @Override 
+    public String toString(){
+        return getClass().getSimpleName() + String.format(
+            "[windSpeed=%.2f, temperature=%.2f, precipitationType=%s]",
+            windSpeed,
+            temperature,
+            precipitationType
+        );
     }
 }

@@ -1,6 +1,18 @@
+package simulation;
 import java.util.Random;
 
-class SimulationController{
+import exceptions.InvalidSimulationParametersException;
+import nature.ForestShelter;
+import nature.Lake;
+import nature.OpenSnow;
+import nature.ShelteredSnow;
+import nature.SpruceForest;
+import weather.CloudyWeather;
+import weather.PrecipitationWeather;
+import weather.SunnyWeather;
+import weather.Weather;
+
+public class SimulationController{
     private final int days;
     private final Random rng;
     private final WorldTime time;

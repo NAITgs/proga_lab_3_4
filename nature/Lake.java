@@ -1,4 +1,7 @@
-class Lake extends WaterSubstance{
+package nature;
+import weather.Weather;
+
+public class Lake extends WaterSubstance{
     private double iceThickness;
     private double shoreWaterRatio;
 
